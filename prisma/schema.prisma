@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// prisma/schema.prisma
+model Event {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?   @db.Text
+  start       DateTime
+  end         DateTime
+  allDay      Boolean   @default(false)
+  color       String?   // e.g. "#A855F7"
+  status      EventStatus @default(CONFIRMED)
+
+  // Optional foreign keys (make them nullable if not always set)
+  teacherId   Int?
+  classId     Int?
+  subjectId   Int?
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Add relations if you have those models
+  // teacher   Teacher? @relation(fields: [teacherId], references: [id])
+  // class     Class?   @relation(fields: [classId], references: [id])
+  // subject   Subject? @relation(fields: [subjectId], references: [id])
+}
+
+enum EventStatus {
+  TENTATIVE
+  CONFIRMED
+  CANCELLED
+}
